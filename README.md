@@ -57,6 +57,8 @@ The API is documented using OpenAPI 3.0.
 
 See the [OpenAPI specification](docs/openapi.yaml) for the available endpoints, request and response schemas, and error codes.
 
+Postman Collection and environment files are provided in `/postman` folder.
+
 ## Useful commands
 
 ### Docker

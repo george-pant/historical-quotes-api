@@ -1,0 +1,44 @@
+{
+  "info": {
+    "_postman_id": "8d5d6f37-5669-441d-b422-2be4ce33a0a4",
+    "name": "xm-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3974744"
+  },
+  "item": [
+    {
+      "name": "/api/historical-quotes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"symbol\": \"GOOGL\",\n    \"startDate\": \"2026-10-17\",\n    \"endDate\": \"2026-10-20\",\n    \"email\": \"test@example.com\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{protocol}}://{{api_url}}:{{api_port}}/api/historical-quotes",
+          "protocol": "{{protocol}}",
+          "host": [
+            "{{api_url}}"
+          ],
+          "port": "{{api_port}}",
+          "path": [
+            "api",
+            "historical-quotes"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
