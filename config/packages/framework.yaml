@@ -1,0 +1,26 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Note that the session will be started ONLY if you read or write from it.
+    session: true
+
+    #esi: true
+    #fragments: true
+    cache:
+        pools:
+            company_directory_cache:
+                adapter: cache.adapter.filesystem
+                tags: true
+
+    http_client:
+        scoped_clients:
+            datahub.client:
+                base_uri: '%env(COMPANY_DIRECTORY_URL)%'
+                caching:
+                    cache_pool: company_directory_cache
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

@@ -1,0 +1,147 @@
+openapi: 3.0.3
+
+info:
+    title: Historical Quotes API
+    version: 1.0.0
+
+paths:
+    /api/historical-quotes:
+        post:
+            summary: Retrieve historical stock quotes
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/HistoricalQuotesRequest'
+
+            responses:
+                '200':
+                    description: Historical quotes retrieved and CSV email sent.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/HistoricalQuotesResponse'
+
+                '400':
+                    description: Invalid request.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+
+                '404':
+                    description: Company or historical quotes not found.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+
+                '422':
+                    description: Request validation failed
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ValidationError'
+                            example:
+                                error: Unprocessable Content
+                                violations:
+                                    -   field: startDate
+                                        message: This value should be of type string.
+
+                '502':
+                    description: External company directory unavailable.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+
+                '500':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+
+components:
+    schemas:
+        HistoricalQuotesRequest:
+            type: object
+            required:
+                - symbol
+                - startDate
+                - endDate
+                - email
+            properties:
+                symbol:
+                    type: string
+                    example: AAPL
+                startDate:
+                    type: string
+                    format: date
+                    example: '2024-01-01'
+                endDate:
+                    type: string
+                    format: date
+                    example: '2024-01-31'
+                email:
+                    type: string
+                    format: email
+                    example: user@example.com
+
+        HistoricalQuote:
+            type: object
+            properties:
+                date:
+                    type: string
+                    format: date
+                open:
+                    type: number
+                high:
+                    type: number
+                low:
+                    type: number
+                close:
+                    type: number
+                volume:
+                    type: integer
+
+        HistoricalQuotesResponse:
+            type: object
+            properties:
+                symbol:
+                    type: string
+                companyName:
+                    type: string
+                quotes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/HistoricalQuote'
+
+        Error:
+            type: object
+            required: [ error ]
+            properties:
+                error:
+                    type: string
+                    example: Internal Server Error
+
+        ValidationError:
+            type: object
+            required: [ error, violations ]
+            properties:
+                error:
+                    type: string
+                    example: Unprocessable Content
+                violations:
+                    type: array
+                    items:
+                        type: object
+                        required: [ field, message ]
+                        properties:
+                            field:
+                                type: string
+                                example: startDate
+                            message:
+                                type: string
+                                example: This value should be of type string.
