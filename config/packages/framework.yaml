@@ -17,6 +17,8 @@ framework:
         scoped_clients:
             datahub.client:
                 base_uri: '%env(COMPANY_DIRECTORY_URL)%'
+                headers:
+                    Accept-Encoding: 'identity'
                 caching:
                     cache_pool: company_directory_cache
 when@test:
